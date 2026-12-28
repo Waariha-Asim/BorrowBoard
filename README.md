@@ -1,41 +1,46 @@
-# BorrowBoard
+<div align="center">
 
-A lightweight lending tracker for shared spaces — campuses, hostels, offices — where items get borrowed and nobody remembers who has what, or when it's due back.
+# 📒 BorrowBoard
 
-🔗 Live Demo: https://borrowboardbybytebenders.netlify.app
+**A shared lending ledger for campuses, hostels and offices — know who borrowed what, and when it's due.**
 
-💻 GitHub Repository: https://github.com/Waariha-Asim/BorrowBoard
+🔗 **Live Demo:** [borrowboardbybytebenders.netlify.app](https://borrowboardbybytebenders.netlify.app)
+💻 **GitHub Repository:** [github.com/Waariha-Asim/BorrowBoard](https://github.com/Waariha-Asim/BorrowBoard)
 
-## What It Does
+</div>
 
-BorrowBoard replaces the mental tracking ("didn't I lend that charger to someone?") with a shared board. Anyone can list an item, request one, and owners approve or decline. Every loan is visible to everyone, and overdue items are flagged without anyone having to check manually.
+---
 
-No sign-up — an "Acting as" switcher lets you try the app as different people in the same session. All data lives in the browser (`localStorage`) and survives a refresh.
+## 📌 Overview
 
-## Features
+Things get lent out and forgotten — a calculator, a charger, a lab coat — with nobody tracking who has it or when it's coming back. **BorrowBoard** turns that into a shared board: list an item, request it, get approved, and see at a glance what's out, who has it, and what's overdue.
 
-| Area | What it supports |
+No sign-up needed — an **"Acting as"** switcher lets you try the app as different people in one session. Everything is saved to the browser (`localStorage`) and survives a refresh.
+
+## ✨ Features
+
+| Area | Capability |
 |---|---|
-| Listings | Add, edit, delete items with category, description and condition |
-| Discovery | Search, category filters, and an "available now" toggle |
-| Requests | Borrowers pick a due date; owners approve or decline from an Inbox |
-| Lending | Owners can also lend directly, skipping the request step |
-| Tracking | A "My Stuff" view split into lent out / borrowed / overdue / history |
-| Status | Computed live from each request — never stored, so it can't drift out of sync |
-| Reminders | Due-soon banner with a one-tap WhatsApp nudge to the owner |
-| Appearance | Light/dark theme, subtle motion, responsive layout down to small screens |
+| 📋 **Listings** | Add, edit and delete items with category, description and condition |
+| 🔍 **Discovery** | Live search, category filters and an "available now" toggle |
+| 🤝 **Requests** | Borrowers pick a due date; owners approve or decline from an Inbox |
+| ⚡ **Direct lending** | Owners can lend an item straight away, skipping the request step |
+| 📊 **My Stuff** | A personal view split into lent out / borrowed / overdue / history |
+| 🏷️ **Live status** | Computed from each request on every render — never stored, so it can't drift |
+| ⏰ **Reminders** | A due-soon banner with a one-tap WhatsApp nudge to the owner |
+| 🎨 **Appearance** | Light/dark theme, subtle motion, responsive down to small screens |
 
-## Why Status Is Computed, Not Stored
+## 🧠 How Status Works
 
-Rather than a `status` field that can go stale, every item's state (available / requested / lent out / overdue / returned) is derived on each render from its request history:
+Instead of a `status` field that can go stale, every item's state — *available, requested, lent out, overdue, returned* — is derived live from its request history:
 
 ```ts
 isOverdue = request.status === 'approved' && request.dueDate < todayLocalISO()
 ```
 
-This also drives all the guard rules — you can't request an item that's already lent out, approve a request twice, or let an owner request their own item — the UI and the store share the same checks, so they can never disagree.
+The same rule guards every action: you can't request an item that's already lent out, approve a request twice, or let an owner request their own item. The UI and the store both call the same function, so they can never disagree.
 
-## Getting Started
+## 🚀 Getting Started
 
 ```bash
 npm install
@@ -44,13 +49,22 @@ npm run test     # unit tests (Vitest)
 npm run build    # type-check + production build
 ```
 
-Requires Node.js 18+. The app ships with demo data; reset it from Settings at any time.
+Requires **Node.js 18+**. The app ships with demo data — reset it anytime from Settings.
 
-## Stack
+## 🧱 Tech Stack
 
-React + TypeScript, Vite, Tailwind CSS, Zustand for state (with persistence), React Router, date-fns for date math, Vitest for tests. Deployed as a static site with Netlify SPA redirects.
+| Layer | Technology |
+|---|---|
+| Framework | React + TypeScript |
+| Build tool | Vite |
+| Styling | Tailwind CSS |
+| State | Zustand (with persistence) |
+| Routing | React Router |
+| Dates | date-fns |
+| Testing | Vitest |
+| Hosting | Netlify |
 
-## Project Layout
+## 🗂️ Project Layout
 
 ```
 src/domain/      pure business rules + their tests
@@ -59,13 +73,18 @@ src/components/  UI primitives and feature components
 src/pages/       Board, My Stuff, Inbox, Item Detail, Campus
 ```
 
-Business logic lives in `src/domain` as plain, tested functions — independent of React and the store — so the rules stay predictable as the UI evolves.
+Business logic lives in `src/domain` as plain, tested functions, independent of React and the store, so the rules stay predictable as the UI evolves.
 
-## Roadmap
+## 🔮 Roadmap
 
 - Real accounts backed by a shared database (Supabase)
 - Email/push reminders ahead of due dates
 - Item photos and QR-code based request/return
 
 ---
-Originally built for TeknoFest Pakistan 4.0 · TechXAI 2026 (Vibe Coding track).
+
+<div align="center">
+
+Originally built for **TeknoFest Pakistan 4.0 · TechXAI 2026** (Vibe Coding track)
+
+</div>
