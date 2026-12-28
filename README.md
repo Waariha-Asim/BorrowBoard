@@ -29,7 +29,7 @@ Built by **Team ByteBenders** for **TeknoFest Pakistan 4.0 · TechXAI 2026 · Vi
 | Resource | Link |
 |---|---|
 | **Live app** | `https://<your-site>.netlify.app` ← *replace after deploy* |
-| **Source code** | `https://github.com/<your-username>/borrowboard` |
+| **Source code** | `https://github.com/Waariha-Asim/BorrowBoard` |
 | **AI log** | [AI_LOG.md](AI_LOG.md) |
 
 > Tip for judges: the app opens with demo data (5 people, 12 items, including one overdue loan and pending requests). Use **Settings → Reset demo data** for a clean start.
