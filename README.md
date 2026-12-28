@@ -2,7 +2,9 @@
 
 A lightweight lending tracker for shared spaces — campuses, hostels, offices — where items get borrowed and nobody remembers who has what, or when it's due back.
 
-**Repo:** [github.com/Waariha-Asim/BorrowBoard](https://github.com/Waariha-Asim/BorrowBoard)
+🔗 Live Demo: https://borrowboardbybytebenders.netlify.app
+
+💻 GitHub Repository: https://github.com/Waariha-Asim/BorrowBoard
 
 ## What It Does
 
